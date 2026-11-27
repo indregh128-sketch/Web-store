@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husnain Web Studio | Web Design, Development & UX Clarity</title>
+  <meta name="description" content="Fast, clean, mobile-friendly websites built with a Website Viewer & Reader focus in Gojra, Punjab, Pakistan." />
+  
+  <!-- Embedded Geometric 'H' Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230052CC'/%3E%3Cpath d='M20 18v28M44 18v28M20 32h24' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23007BFF' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --primary-deep: #0052CC;
+      --primary-electric: #007BFF;
+      --surface-ice: #E8F1FF;
+      --surface-soft: #F4F7FB;
+      --bg-white: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --border-light: #DCE6F7;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(0, 82, 204, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-deep);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary-electric));
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 82, 204, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 82, 204, 0.35);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, var(--surface-ice) 0%, var(--bg-white) 60%);
+      padding: 84px 0 96px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-ice);
+      color: var(--primary-deep);
+      border: 1px solid #C2D8FF;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .offer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-electric);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      color: var(--text-dark);
+    }
+
+    .hero h1 span {
+      color: var(--primary-deep);
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--primary-deep);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary-deep);
+      background: var(--surface-soft);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 52px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary-deep);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Services Grid */
+    .services-bg {
+      background-color: var(--surface-soft);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--surface-ice);
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Dark Contrast Edge Section (Viewer & Reader Positioning) */
+    .edge-section {
+      background: #0B1426;
+      color: #FFFFFF;
+    }
+
+    .edge-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .edge-section .section-tag {
+      color: #60A5FA;
+    }
+
+    .edge-section h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .edge-section p {
+      color: #CBD5E1;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #E2E8F0;
+      font-size: 0.98rem;
+    }
+
+    .check-badge {
+      background: rgba(0, 123, 255, 0.22);
+      color: #60A5FA;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .edge-box {
+      background: #13203B;
+      border: 1px solid #1E335C;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .edge-box h3 {
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .edge-box p {
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #1E335C;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #60A5FA;
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: #94A3B8;
+    }
+
+    /* Order Form Section */
+    .order-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: var(--text-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--surface-soft);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-electric);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 115px;
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .edge-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .order-wrapper {
+        padding: 26px 20px;
+      }
+      section {
+        padding: 64px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <!-- Geometric Interlocking 'H' Emblem -->
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0052CC"/>
+          <path d="M19 17V47" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M45 17V47" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M19 32H45" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#007BFF" stroke="white" stroke-width="3"/>
+        </svg>
+        <span>Husnain Web Studio</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#viewer-edge">Viewer &amp; Reader Edge</a>
+        <a href="#order">Order Form</a>
+        <a href="#order" class="btn btn-primary btn-sm">Order Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="offer-badge">
+        <span class="offer-dot"></span>
+        Special Launch Offer: 40% – 50% Off All New Websites
+      </div>
+      <h1>Modern Websites Built for <span>Clarity, Speed &amp; Real Visitors</span></h1>
+      <p>
+        Hi, I’m <strong>Husnain</strong> — Web Designer, Developer, and Website Viewer &amp; Reader based in Gojra, Pakistan. I build clean, mobile-first websites for businesses, schools, and local brands that visitors actually enjoy reading and using.
+      </p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary">Claim Your 40%–50% Discount</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Build</span>
+        <h2>Focused Web Solutions Without the Clutter</h2>
+        <p>Every site is engineered for fast loading, clean visual hierarchy, and effortless navigation on both budget smartphones and widescreen laptops.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Custom Business &amp; School Sites</h3>
+          <p>Tailored websites for companies, academies, clinics, and local shops designed to build immediate trust and convert visitors into inquiries.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Mobile &amp; PC Responsive Layouts</h3>
+          <p>Fluid grids tested across compact mobile screens and full-size laptops so text never overflows and buttons stay easy to tap.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Website Viewer &amp; Reader Audit</h3>
+          <p>A dedicated human review of your site’s layout flow, font contrast, spacing, and content readability to fix confusing sections before customers leave.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Fast Delivery &amp; Direct Support</h3>
+          <p>Lightweight, clean code delivered on schedule with direct WhatsApp and Gmail communication from start to launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viewer & Reader Edge (Dark Contrast Section) -->
+  <section id="viewer-edge" class="edge-section">
+    <div class="container edge-grid">
+      <div>
+        <span class="section-tag">The Husnain Advantage</span>
+        <h2>Why a “Website Viewer &amp; Reader” Builds Better Websites</h2>
+        <p>
+          Many websites look flashy to designers but confuse everyday visitors. Because I actively review and read websites from an end-user perspective, every page I build prioritizes effortless comprehension.
+        </p>
+        <ul class="checklist">
+          <li>
+            <span class="check-badge">✓</span>
+            <span><strong>Zero Eye Strain:</strong> High-contrast typography, generous line spacing, and clean Ice Blue &amp; Slate surfaces.</span>
+          </li>
+          <li>
+            <span class="check-badge">✓</span>
+            <span><strong>Clear Message Flow:</strong> Visitors immediately understand who you are, what you offer, and how to contact you within 5 seconds.</span>
+          </li>
+          <li>
+            <span class="check-badge">✓</span>
+            <span><strong>Lightweight Performance:</strong> No bloated scripts—fast loading even on mobile data connections.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="edge-box">
+        <h3>Need a Second Pair of Eyes on an Existing Site?</h3>
+        <p>
+          Already have a website that feels messy or isn't bringing inquiries? Book a <strong>Viewer &amp; Reader Clarity Review</strong> in the order form below for an actionable layout and readability report.
+        </p>
+        <div class="stat-row">
+          <div class="stat">
+            <strong>40–50%</strong>
+            <span>Introductory Studio Discount</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Mobile &amp; Desktop Verified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form Section (Synced with Gmail via Web3Forms) -->
+  <section id="order">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Start Your Project</span>
+        <h2>Place Your Website Order</h2>
+        <p>Fill out your project details below. Your request goes straight to my Gmail inbox, and I will reply promptly with a plan and discounted quote.</p>
+      </div>
+
+      <div class="order-wrapper">
+        <form action="https://api.web3forms.com/submit" method="POST" class="form-grid">
+          <!-- Web3Forms Access Key linked to your Gmail -->
+          <input type="hidden" name="access_key" value="05b3fa8d-a0c2-49a9-a274-95e9a220a95c" />
+          <input type="hidden" name="subject" value="New Website Order — Husnain Web Studio" />
+          <input type="hidden" name="from_name" value="Husnain Web Studio Website" />
+          <!-- Optional spam honeypot -->
+          <input type="checkbox" name="botcheck" style="display: none;" />
+
+          <div class="form-row-2">
+            <div>
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g., Ali Raza" required />
+            </div>
+            <div>
+              <label for="phone">WhatsApp / Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g., 0300-1234567" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="email">Email Address (Optional)</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="type">Website Type *</label>
+              <select id="type" name="website_type" required>
+                <option value="" disabled selected>Select a category...</option>
+                <option value="Business / Company Website">Business / Company Website</option>
+                <option value="School / Academy Website">School / Academy Website</option>
+                <option value="Shop / Local Store Website">Shop / Local Store Website</option>
+                <option value="Personal Portfolio">Personal Portfolio</option>
+                <option value="Website Viewer & Reader Audit">Website Viewer &amp; Reader Audit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message">Project Details / Message *</label>
+            <textarea id="message" name="message" placeholder="Tell me about your business, pages needed, or any reference links..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.02rem; padding: 14px;">
+            Send Order to Husnain
+          </button>
+          <p class="form-note">Direct delivery to Husnain Web Studio’s Gmail inbox • Introductory 40%–50% discount applied automatically.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Husnain Web Studio</div>
+      <p>Web Design, Development &amp; Viewer/Reader Clarity • Gojra, Punjab, Pakistan</p>
+      <p style="margin-top: 8px; font-size: 0.85rem;">&copy; 2026 Husnain Web Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
